@@ -36,7 +36,6 @@ type Core struct {
 	AdminConfig admin.Config
 	Server      router.Server[*fiber.App]
 	Router      router.Router[*fiber.App]
-	Fiber       *fiber.App
 
 	Admin              *admin.Admin
 	SiteSearchProvider admin.SearchProvider
@@ -121,6 +120,7 @@ func New(_ context.Context, cfg *config.AppConfig) (*Core, error) {
 		adminCfg,
 		routeAuth,
 		quickstart.WithAuthUIFeatureGate(adm.FeatureGate()),
+		quickstart.WithAuthUILogoutAuthenticator(authn),
 	); err != nil {
 		return nil, fmt.Errorf("register auth UI routes: %w", err)
 	}
@@ -179,7 +179,6 @@ func New(_ context.Context, cfg *config.AppConfig) (*Core, error) {
 		AdminConfig:        adminCfg,
 		Server:             server,
 		Router:             r,
-		Fiber:              server.WrappedRouter(),
 		Admin:              adm,
 		SiteSearchProvider: siteSearchProvider,
 		SearchOperations:   searchOperations,

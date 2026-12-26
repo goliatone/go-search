@@ -1340,7 +1340,7 @@ function _adapters:sync_go_search {
         return 0
     fi
 
-    (cd "${dir}" && go mod edit -require=github.com/goliatone/go-search@v${tag})
+    (cd "${dir}" && GOWORK=off go mod edit "-require=github.com/goliatone/go-search@v${tag}" -dropreplace=github.com/goliatone/go-search) || return 1
 
     if [ "$run_tidy" -eq 1 ]; then
         (cd "${dir}" && go mod tidy)
@@ -1368,9 +1368,9 @@ function adapters:gousers:sync {
 function adapters:sync {
     local tag=${1}
     shift
-    adapters:goadmin:sync "${tag}" "$@"
-    adapters:gocms:sync "${tag}" "$@"
-    adapters:gousers:sync "${tag}" "$@"
+    adapters:goadmin:sync "${tag}" "$@" || return 1
+    adapters:gocms:sync "${tag}" "$@" || return 1
+    adapters:gousers:sync "${tag}" "$@" || return 1
 }
 
 
@@ -1386,71 +1386,54 @@ function adapters:sync {
 ## @arg 1 {string} [level=patch]
 ##        Accepted major, minor, patch
 function release {
-    local tag
-    local level
-    local message
-    local current_branch
+    local level=${1:-patch} tag message branch changes
+    case "$level" in
+        patch|minor|major) ;;
+        *) echo "Expected patch, minor or major" >&2; return 2 ;;
+    esac
 
-    current_branch=$(git rev-parse --abbrev-ref HEAD)
-    if [[ "${current_branch}" != "${GIT_MAIN}" ]]; then
-        log E "Release must run on ${GIT_MAIN}; current branch is ${current_branch}"
-        exit 1
+    branch=$(git symbolic-ref --short HEAD) || return 1
+    if [ "$branch" != "$GIT_MAIN" ]; then
+        echo "Release must run on $GIT_MAIN" >&2
+        return 1
     fi
-
-    # Fetch all changes from origin
-    git fetch --all
-    # Make sure we have the latest version file
-    git checkout origin/main -- ".version"
-
-    # Pull tags to make sure we have
-    if ! git pull --tags -f; then
-        echo "error: git pull failed."
-        echo "error: please resolve conflicts or stash local changes."
-        exit 1
+    changes=$(git status --porcelain --untracked-files=no) || return 1
+    if [ -n "$changes" ]; then
+        echo "Commit or stash tracked changes before release." >&2
+        return 1
     fi
+    git fetch origin "$branch" --tags || return 1
+    git merge --ff-only "origin/$branch" || return 1
 
-    level=${1:-"patch"}
-
-    # Bump our version
-    tag=$(version:bump "${level}")
-
-    # Set message: default to New major|minor|patch release: vx.x.x
+    tag=$(version:bump "$level") || return 1
     message=${2:-"New ${level} release: v${tag}"}
-
-    # Update version file
-    version:set "${tag}"
-
-    # Sync adapter modules to the new tag
-    adapters:sync "${tag}"
-
-    # Add updated version file to git
-    git add "${VERSION_FILE}"
-    for dir in adapters/goadmin adapters/gocms adapters/gousers; do
-        if [ -f "${dir}/go.mod" ]; then
-            git add "${dir}/go.mod"
-            if [ -f "${dir}/go.sum" ]; then
-                git add "${dir}/go.sum"
-            fi
+    local dir ref
+    local -a modules=(adapters/goadmin adapters/gocms adapters/gousers)
+    local -a refs=("HEAD:$branch" "refs/tags/v$tag")
+    for dir in "${modules[@]}"; do
+        [ -f "$dir/go.mod" ] || { echo "Missing $dir/go.mod" >&2; return 1; }
+        refs+=("refs/tags/$dir/v$tag")
+    done
+    for ref in "${refs[@]:1}"; do
+        if git rev-parse -q --verify "$ref" >/dev/null; then
+            echo "Release tag already exists: $ref" >&2
+            return 1
         fi
     done
-    git commit -m "Bump version: v${tag}"
 
-    # Create a new tag
-    git tag -a "v${tag}" -m "${message}"
-    git tag -a "adapters/goadmin/v${tag}" -m "go-admin adapter release: v${tag}"
-    git tag -a "adapters/gocms/v${tag}" -m "go-cms adapter release: v${tag}"
-    git tag -a "adapters/gousers/v${tag}" -m "go-users adapter release: v${tag}"
-
-    # Push tags and trigger release 🚀 🥳
-    git push --tags
-    git push
-
-    # Generate changelog
-    git cliff --output CHANGELOG.md
-    git add CHANGELOG.md
-    git commit -m "docs: update changelog for v${tag}"
-
-    git push
+    adapters:sync "$tag" || return 1
+    version:set "$tag" || return 1
+    git cliff --tag "v$tag" --output CHANGELOG.md || return 1
+    git add -- "$VERSION_FILE" CHANGELOG.md || return 1
+    for dir in "${modules[@]}"; do
+        git add -- "$dir/go.mod" || return 1
+    done
+    git commit -m "Bump version: v$tag" || return 1
+    git tag -a "v$tag" -m "$message" || return 1
+    for dir in "${modules[@]}"; do
+        git tag -a "$dir/v$tag" -m "$dir release: v$tag" || return 1
+    done
+    git push --atomic origin "${refs[@]}" || return 1
 }
 
 ##########################################

@@ -270,7 +270,7 @@ func TestDemoAPIsRoundTripCacheDisabledFlag(t *testing.T) {
 			{name: "suggest", url: "/api/demo/suggest?q=search&cache_disabled=true"},
 		} {
 			req := httptest.NewRequest(http.MethodGet, tc.url, nil)
-			resp, err := appCore.Fiber.Test(req, fiberTestTimeoutMillis)
+			resp, err := appCore.Server.WrappedRouter().Test(req, fiberTestTimeoutMillis)
 			if err != nil {
 				t.Fatalf("%s request: %v", tc.name, err)
 			}
@@ -302,7 +302,7 @@ func TestDemoAPIsRoundTripCacheDisabledFlag(t *testing.T) {
 		}
 		req := httptest.NewRequest(http.MethodGet, "/api/demo/stats", nil)
 		req.Header.Set("Authorization", "Bearer "+token)
-		resp, err := appCore.Fiber.Test(req, fiberTestTimeoutMillis)
+		resp, err := appCore.Server.WrappedRouter().Test(req, fiberTestTimeoutMillis)
 		if err != nil {
 			t.Fatalf("authenticated stats: %v", err)
 		}
@@ -334,7 +334,7 @@ func TestPrivilegedDemoRoutesRequireAuthentication(t *testing.T) {
 			{method: http.MethodPost, path: "/api/demo/reindex"},
 			{method: http.MethodPost, path: "/api/demo/users/create"},
 		} {
-			resp, err := appCore.Fiber.Test(httptest.NewRequest(tc.method, tc.path, nil), fiberTestTimeoutMillis)
+			resp, err := appCore.Server.WrappedRouter().Test(httptest.NewRequest(tc.method, tc.path, nil), fiberTestTimeoutMillis)
 			if err != nil {
 				t.Fatalf("%s %s: %v", tc.method, tc.path, err)
 			}
@@ -357,7 +357,7 @@ func TestHomeDoesNotExposeAuthenticationSecrets(t *testing.T) {
 			t.Fatalf("register routes: %v", err)
 		}
 
-		resp, err := appCore.Fiber.Test(httptest.NewRequest(http.MethodGet, "/", nil), fiberTestTimeoutMillis)
+		resp, err := appCore.Server.WrappedRouter().Test(httptest.NewRequest(http.MethodGet, "/", nil), fiberTestTimeoutMillis)
 		if err != nil {
 			t.Fatalf("GET /: %v", err)
 		}
@@ -390,7 +390,7 @@ func TestEditorialRoutesCanBeDisabledByConfig(t *testing.T) {
 		}
 
 		req := httptest.NewRequest(http.MethodGet, "/api/demo/editorial", nil)
-		resp, err := appCore.Fiber.Test(req, fiberTestTimeoutMillis)
+		resp, err := appCore.Server.WrappedRouter().Test(req, fiberTestTimeoutMillis)
 		if err != nil {
 			t.Fatalf("request: %v", err)
 		}

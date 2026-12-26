@@ -11,12 +11,12 @@ require (
 require (
 	github.com/alecthomas/kong v1.14.0 // indirect
 	github.com/go-ozzo/ozzo-validation/v4 v4.3.0 // indirect
-	github.com/goliatone/go-command v0.23.3 // indirect
+	github.com/goliatone/go-command v0.24.3 // indirect
 	github.com/goliatone/go-errors v0.12.0 // indirect
 	github.com/goliatone/go-i18n v0.5.0 // indirect
 	github.com/goliatone/go-masker v0.2.0 // indirect
 	github.com/goliatone/go-slug v0.1.0 // indirect
-	github.com/goliatone/go-users v0.18.0 // indirect
+	github.com/goliatone/go-users v0.27.4 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/puzpuzpuz/xsync/v3 v3.5.1 // indirect
@@ -25,9 +25,13 @@ require (
 	github.com/uptrace/bun v1.2.18 // indirect
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
-	golang.org/x/sys v0.45.0 // indirect
-	golang.org/x/text v0.39.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
+	gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
 replace github.com/goliatone/go-search => ../..
+
+// Keep the transitive router dependency on the supported release.
+require github.com/goliatone/go-router v0.63.3 // indirect

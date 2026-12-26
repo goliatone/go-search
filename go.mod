@@ -7,8 +7,8 @@ require (
 	github.com/goliatone/go-errors v0.12.0
 	github.com/goliatone/go-i18n v0.5.0
 	github.com/goliatone/go-job v0.19.0
-	github.com/goliatone/go-persistence-bun v0.16.1
-	github.com/goliatone/go-repository-bun v0.16.1
+	github.com/goliatone/go-persistence-bun v0.18.0
+	github.com/goliatone/go-repository-bun v0.18.1
 	github.com/lib/pq v1.12.0
 	github.com/typesense/typesense-go/v3 v3.2.0
 	github.com/uptrace/bun v1.2.18
@@ -35,7 +35,7 @@ require (
 	github.com/goliatone/go-logger v0.8.4 // indirect
 	github.com/goliatone/go-masker v0.2.0 // indirect
 	github.com/goliatone/go-slug v0.1.0 // indirect
-	github.com/goliatone/hashid v0.2.0 // indirect
+	github.com/goliatone/hashid v0.2.3 // indirect
 	github.com/google/pprof v0.0.0-20250317173921-a4b03ec1a45e // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jinzhu/inflection v1.0.0 // indirect
