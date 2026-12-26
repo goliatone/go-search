@@ -59,6 +59,10 @@ func upsertDocumentsWithSnapshots(ctx context.Context, client *tstypesense.Clien
 		Action:   new(tsapi.Upsert),
 		ReturnId: new(true),
 	})
+	// A successful response can race caller cancellation after the write.
+	if err == nil {
+		err = ctx.Err()
+	}
 	if err != nil {
 		rollbackErr := withMutationCompensationContext(ctx, runtime, func(compensationCtx context.Context) error {
 			return rollbackAppliedDocumentSnapshots(compensationCtx, client, runtime, snapshots)
