@@ -2,6 +2,8 @@ github.com/goliatone/go-i18n v0.5.0 h1:xc2mYv0XWoMHpfyDj6JEJS53cUUDCvAtSjieG2OYd
 github.com/goliatone/go-i18n v0.5.0/go.mod h1:lg0zlUwItVZAXUJPWywuFKtgL75eGSJFBfyIfhDekoU=
 github.com/goliatone/go-router v0.63.3 h1:nvny/OdTofhymMmWUbJT19unbAPj/H+hj+MNYsbpomQ=
 github.com/goliatone/go-router v0.63.3/go.mod h1:7jFF8yLINw/i9Yh+8hL5594D1dESSxRkMIw6Ho7zLmE=
+github.com/goliatone/go-search v0.15.0 h1:12yXQCoEqSppIOPj71Sfzntv0Lb7emOKk2IDJ3aa5CY=
+github.com/goliatone/go-search v0.15.0/go.mod h1:lWBIzqHEQv0V4ZeVNzRHa1glmdcIl9Knkv0M2/1p3o8=
 github.com/goliatone/go-users v0.27.4 h1:Y37pasB/RPLh90r+Z1EZ+qhzGqVJvCswHh6CTMzMu5s=
 github.com/goliatone/go-users v0.27.4/go.mod h1:ipS9qqsggk8XL7gQS8n3BdmVuEQvGtWnv8ETvukxNsY=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
