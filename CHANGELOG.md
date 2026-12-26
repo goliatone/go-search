@@ -1,5 +1,21 @@
 # Changelog
 
+# [0.15.0](https://github.com/goliatone/go-search/compare/v0.14.5...v0.15.0) - (2026-12-26)
+
+## <!-- 1 -->🐛 Bug Fixes
+
+- Align search shell authentication, Bun dependencies and adapter releases ([0740040](https://github.com/goliatone/go-search/commit/074004016366cf6c7fcf358be485bbf15bd33fcd))  - (goliatone)
+
+## <!-- 3 -->📚 Documentation
+
+- Update changelog for v0.14.5 ([1cd0eb3](https://github.com/goliatone/go-search/commit/1cd0eb3f7eb573b1679ee0611330c9a869401427))  - (goliatone)
+
+## <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Update test ([b709de1](https://github.com/goliatone/go-search/commit/b709de1f1781ec68f5a6d0e99c74ff828cd62d14))  - (goliatone)
+- Update deps ([90083d2](https://github.com/goliatone/go-search/commit/90083d20ae5a0d8009e8cafea0d134cc9985903a))  - (goliatone)
+- Code quality ([b3f3d91](https://github.com/goliatone/go-search/commit/b3f3d913747a764e630b7c896771fc66fd6fd54e))  - (goliatone)
+
 # [0.14.5](https://github.com/goliatone/go-search/compare/v0.14.4...v0.14.5) - (2026-07-22)
 
 ## <!-- 1 -->🐛 Bug Fixes
